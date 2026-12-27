@@ -1,0 +1,115 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+fix = false
+show-fixes = true
+src = ["src/apps", "src/cli", "src/plugins", "packages/provider-sdk/src", "tests"]
+respect-gitignore = true
+force-exclude = true
+include = ["*.py", "*.pyi", "pyproject.toml"]
+extend-exclude = ["*.md", "*.ipynb"]
+
+[tool.ruff.lint]
+# Keep the reviewed repository rule set explicit so Ruff release defaults cannot
+# silently add or remove diagnostics.
+select = [
+  "E",
+  "F",
+  "I",  # isort
+  "UP", # pyupgrade
+  "B",  # flake8-bugbear
+]
+ignore = [
+  "B008",  # allow dependency injection defaults
+]
+preview = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["modular_accounting_provider_sdk", "src.apps", "src.plugins", "src.cli", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+preview = false
+docstring-code-format = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+pythonpath = [".", "src", "packages/provider-sdk/src"]
+filterwarnings = [
+  "error::sqlalchemy.exc.SADeprecationWarning",
+  "ignore::DeprecationWarning:passlib",
+  "ignore:.*Altair.*:DeprecationWarning",
+]
+markers = [
+  "asyncio: tests that require an asyncio event loop",
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unreachable = true
+show_error_codes = true
+pretty = true
+color_output = true
+mypy_path = ["src", "packages/provider-sdk/src", "."]
+files = [
+  "src/apps/api/config.py",
+  "src/apps/api/services/forecast_service.py",
+  "src/apps/api/services/period_lock.py",
+  "src/apps/api/services/close_service.py",
+  "src/apps/api/services/reconciliation_service.py",
+  "src/apps/api/services/close_evidence_service.py",
+  "src/apps/api/routers/close.py",
+  "src/apps/api/close_schemas.py",
+  "src/apps/api/audit.py",
+  "src/apps/api/dependencies.py",
+  "src/apps/api/db.py",
+  "src/apps/api/routers/core.py",
+  "src/apps/api/security.py",
+  "src/apps/api/services/plugin_loader.py",
+  "src/apps/api/services/provider_governance_service.py",
+  "src/apps/api/routers/providers.py",
+  "src/apps/api/services/extension_loader.py",
+  "src/apps/api/services/health.py",
+  "src/apps/extensions/registry.py",
+  "src/apps/observability/health.py",
+  "src/apps/observability/metrics.py",
+  "src/apps/modular_accounting/application/cache.py",
+  "src/apps/modular_accounting/application/scenarios.py",
+  "src/apps/modular_accounting/application/snapshots.py",
+  "src/apps/modular_accounting/application/telemetry.py",
+  "src/apps/provider_sdk/contracts.py",
+  "src/apps/provider_sdk/conformance.py",
+  "src/apps/provider_sdk/scaffold.py",
+  "packages/provider-sdk/src/modular_accounting_provider_sdk",
+  "src/cli/macli.py",
+  "src/cli/provider_sdk.py",
+  "src/apps/web/provider_governance_workspace.py",
+]
+
+[[tool.mypy.overrides]]
+module = [
+  "apscheduler.*",
+  "apps.modular_accounting.*",
+  "passlib.*",
+  "pandas.*",
+  "requests.*",
+  "statsmodels.*",
+  "streamlit.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+  "src.apps.api.config",
+  "src.apps.api.services.forecast_service",
+  "src.apps.api.services.period_lock",
+  "src.apps.api.services.close_service",
+  "src.apps.api.services.reconciliation_service",
+  "src.apps.api.services.close_evidence_service",
+]
+strict = true
