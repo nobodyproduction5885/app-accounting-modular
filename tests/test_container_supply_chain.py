@@ -146,8 +146,8 @@ def test_lock_generation_toolchain_is_exact_hashed_and_isolated() -> None:
     summary = verify_tool_lock(TOOL_LOCK)
     tool_lock = TOOL_LOCK.read_text(encoding="utf-8")
 
-    assert summary.package_versions == {"uv": "0.12.0"}
-    assert "uv==0.12.0" in tool_lock
+    assert summary.package_versions == {"uv": "0.13.4"}
+    assert "uv==0.13.4" in tool_lock
     assert "--hash=sha256:" in tool_lock
     assert "--require-hashes" in POWERSHELL_GENERATOR.read_text(encoding="utf-8")
     assert "--require-hashes" in LINUX_GENERATOR.read_text(encoding="utf-8")

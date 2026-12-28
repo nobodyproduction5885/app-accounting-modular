@@ -16,10 +16,10 @@ TOOL_LOCK: Final = "requirements-lock-tools.lock"
 
 BASE_IMAGE: Final = "python:3.14-slim@sha256:a7fb1e634c4a578f9e0bd6327f11a3cde11b7a9395f48e24360c0988bcc5c2bc"
 GENERATOR_NAME: Final = "uv"
-GENERATOR_VERSION: Final = "0.12.0"
+GENERATOR_VERSION: Final = "0.13.4"
 PYTHON_POLICY: Final = "3.14"
 PLATFORM_POLICY: Final = "linux/amd64 (x86_64-manylinux_2_28)"
-UV_LINUX_WHEEL_SHA256: Final = "cbff74f884846d794713670faf8abe10db3bd70c43b01e63223f74eb7d958689"
+UV_LINUX_WHEEL_SHA256: Final = "05e4332791b4d55b6dde8695b7fa6079b26991519f44760887c5dfbd5ca4fe53"
 
 REQUIRED_RUNTIME_DEPENDENCIES: Final = frozenset(
     {
