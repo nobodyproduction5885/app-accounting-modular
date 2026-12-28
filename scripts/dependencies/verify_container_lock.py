@@ -24,6 +24,10 @@ UV_LINUX_WHEEL_SHA256: Final = "05e4332791b4d55b6dde8695b7fa6079b26991519f447608
 REQUIRED_RUNTIME_DEPENDENCIES: Final = frozenset(
     {
         "apscheduler",
+        "certifi",
+        "pillow",
+        "soupsieve",
+        "urllib3",
         "fastapi",
         "httpx",
         "numpy",
