@@ -79,9 +79,9 @@ def test_dockerfiles_install_only_the_hashed_runtime_lock() -> None:
 def test_runtime_lock_passes_offline_policy_validation() -> None:
     summary = verify_container_lock(RUNTIME_LOCK, RUNTIME_INPUT)
 
-    assert summary.requirement_count == 76
-    assert summary.direct_requirement_count == 19
-    assert summary.transitive_requirement_count == 57
+    assert summary.requirement_count == 77
+    assert summary.direct_requirement_count == 23
+    assert summary.transitive_requirement_count == 54
     assert len(summary.sha256) == 64
 
 
@@ -89,7 +89,7 @@ def test_runtime_lock_fingerprint_matches_canonical_input() -> None:
     input_fingerprint = canonical_sha256(RUNTIME_INPUT.read_bytes())
     lock_text = RUNTIME_LOCK.read_text(encoding="utf-8")
 
-    assert input_fingerprint == "c748d7807e46f9cf5f8348e05c9a4886f5130fba6e21da7829bbc03b61d878dc"
+    assert input_fingerprint == "bfeb081b71d8ec722b7f72d22ae888bb37a2a2ddc093575dbaf78effa4a86f02"
     assert f"# input-sha256: {input_fingerprint}" in lock_text
 
 
@@ -146,8 +146,8 @@ def test_lock_generation_toolchain_is_exact_hashed_and_isolated() -> None:
     summary = verify_tool_lock(TOOL_LOCK)
     tool_lock = TOOL_LOCK.read_text(encoding="utf-8")
 
-    assert summary.package_versions == {"uv": "0.12.0"}
-    assert "uv==0.12.0" in tool_lock
+    assert summary.package_versions == {"uv": "0.13.4"}
+    assert "uv==0.13.4" in tool_lock
     assert "--hash=sha256:" in tool_lock
     assert "--require-hashes" in POWERSHELL_GENERATOR.read_text(encoding="utf-8")
     assert "--require-hashes" in LINUX_GENERATOR.read_text(encoding="utf-8")
@@ -167,10 +167,10 @@ def test_consolidated_dependency_versions_and_manifest_ranges_are_explicit() -> 
     lock_text = RUNTIME_LOCK.read_text(encoding="utf-8").lower()
 
     assert "streamlit>=1.61.1,<2.0" in manifest
-    assert "pyjwt[crypto]>=2.13.0,<3.0" in manifest
+    assert "pyjwt[crypto]>=2.15.0,<3.0" in manifest
     assert "yfinance>=0.2.44,<2.0" in manifest
-    assert re.search(r"^streamlit==1\.61\.1 \\", lock_text, re.MULTILINE)
-    assert re.search(r"^pyjwt\[crypto\]==2\.13\.0 \\", lock_text, re.MULTILINE)
-    assert re.search(r"^yfinance==1\.5\.2\s", lock_text, re.MULTILINE)
-    assert re.search(r"^curl-cffi==0\.16\.0\s", lock_text, re.MULTILINE)
+    assert re.search(r"^streamlit==1\.69\.0 \\", lock_text, re.MULTILINE)
+    assert re.search(r"^pyjwt\[crypto\]==2\.15\.1 \\", lock_text, re.MULTILINE)
+    assert re.search(r"^yfinance==1\.9\.0\s", lock_text, re.MULTILINE)
+    assert re.search(r"^curl-cffi==0\.17\.1\s", lock_text, re.MULTILINE)
     assert not re.search(r"^frozendict==", lock_text, re.MULTILINE)
