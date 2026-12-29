@@ -1,16 +1,22 @@
 # Modular Accounting
 
-**Application** · Source under review
+Trace the difference between cash and profit in a small business ledger. The React dashboard brings recent transactions, balances and overdue invoices into one view.
 
-Explore ledger and closing workflows with sample financial records in a local accounting workspace.
+**Nobody Production** · Travis William Jones · Application under review
 
-[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](NOTICE)
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](NOTICE) · [License](LICENSE)
 
-## Try a small example
+![Cedar Studioâ€™s four transactions, with $11,465 in cash and $3,465 in net income](docs/portfolio/preview.png)
 
-Start with [`src/apps/api/routers/ledger.py`](src/apps/api/routers/ledger.py).
+*The local React build displays fictional records supplied by a simulated API. This example illustrates the interface. It does not test ledger calculations.*
 
-Compare two entries with the same account code using a disposable ledger. Confirm the expected balance and recovery procedure. [The SDK](packages/provider-sdk/README.md) is packaged separately from the UI.
+## Why does cash exceed income by $8,000?
+
+1. Start with the owner's **$8,000** contribution. It increases cash and equity.
+2. Add **$4,750** in service revenue. Subtract **$1,100** for rent and **$185** for supplies. Net income is **$3,465**.
+3. Add the contribution to net income. With all four transactions settled in cash, the ending cash balance is **$11,465**.
+
+Follow the [dashboard requests](apps/react-ui/src/DashboardView.tsx) and [ledger routes](src/apps/api/routers/ledger.py). The [provider SDK](packages/provider-sdk/README.md) is packaged separately from the UI.
 
 ## Scope and data
 
